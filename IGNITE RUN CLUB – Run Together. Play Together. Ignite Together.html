@@ -1,0 +1,2657 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IGNITE RUN CLUB – A running and sports community in Roorkee, Uttarakhand. Join us every Sunday at 6:00 AM at Nehru Stadium.">
+<meta name="keywords" content="run club, Roorkee, running, sports, fitness, community, Uttarakhand">
+<title>IGNITE RUN CLUB – Run Together. Play Together. Ignite Together.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================
+   CSS CUSTOM PROPERTIES
+======================================== */
+:root {
+  --bg-primary: #101010;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #161616;
+  --accent: #C6FF35;
+  --accent-dim: rgba(198, 255, 53, 0.12);
+  --accent-glow: rgba(198, 255, 53, 0.35);
+  --white: #FFFFFF;
+  --muted: #A5A5A5;
+  --border: rgba(255,255,255,0.08);
+  --border-accent: rgba(198, 255, 53, 0.3);
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ========================================
+   RESET & BASE
+======================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ========================================
+   UTILITY CLASSES
+======================================== */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ========================================
+   NAVIGATION
+======================================== */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: background 0.4s ease, padding 0.4s ease, backdrop-filter 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(16px);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #000;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.nav-logo-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+}
+.nav-logo-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+.btn-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.3s;
+}
+.btn-join:hover {
+  background: #d4ff55;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(198, 255, 53, 0.4);
+}
+.btn-join svg { transition: transform 0.3s; }
+.btn-join:hover svg { transform: translateX(3px); }
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  cursor: pointer;
+  z-index: 1100;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10,10,10,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.mobile-menu.open { transform: translateX(0); }
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  transition: color 0.25s;
+}
+.mobile-menu a:hover { color: var(--accent); }
+.mobile-menu .btn-join { font-size: 1rem; padding: 14px 36px; margin-top: 16px; }
+
+/* ========================================
+   HERO SECTION
+======================================== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1544117519-31a4b719223d?w=1800&q=85&fit=crop');
+  background-size: cover;
+  background-position: center 30%;
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.hero-bg.loaded { transform: scale(1); }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(10,10,10,0.92) 0%,
+    rgba(10,10,10,0.75) 55%,
+    rgba(10,10,10,0.3) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 140px 0 80px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.2s ease forwards;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(198, 255, 53, 0.1);
+  border: 1px solid rgba(198, 255, 53, 0.3);
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-badge svg { width: 12px; height: 12px; }
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--white);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.4s ease forwards;
+}
+.hero-heading span { color: var(--accent); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.6s ease forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.8s ease forwards;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background: #d4ff55;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(198, 255, 53, 0.5);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Event Card */
+.hero-event-card {
+  background: rgba(22,22,22,0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeLeft 0.7s 1s ease forwards;
+}
+
+.event-card-top {
+  background: var(--accent);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.event-card-top h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #000;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+.event-pulse {
+  width: 10px;
+  height: 10px;
+  background: #000;
+  border-radius: 50%;
+  position: relative;
+}
+.event-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #000;
+  animation: pulse 2s ease infinite;
+}
+
+.event-card-body { padding: 24px; }
+
+.event-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.event-row:last-of-type { border-bottom: none; }
+.event-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent-dim);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.event-icon svg { color: var(--accent); width: 16px; height: 16px; }
+.event-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.event-value { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--white); margin-top: 2px; }
+
+.event-fee {
+  margin-top: 20px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.event-fee-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+.event-fee-amount { font-family: var(--font-display); font-size: 2rem; color: var(--accent); letter-spacing: 0.03em; }
+
+.event-card-cta {
+  display: block;
+  width: calc(100% - 48px);
+  margin: 20px 24px;
+  padding: 12px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+.event-card-cta:hover { background: #d4ff55; transform: scale(1.02); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s 1.4s ease forwards;
+}
+.scroll-wheel {
+  width: 24px;
+  height: 38px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+.scroll-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: scrollDot 2s ease infinite;
+}
+.scroll-text { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+
+/* ========================================
+   STATISTICS
+======================================== */
+#stats {
+  background: var(--bg-secondary);
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.stat-card {
+  background: var(--bg-secondary);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: background 0.3s;
+}
+.stat-card:hover { background: rgba(198, 255, 53, 0.04); }
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--border-accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.stat-icon svg { width: 26px; height: 26px; }
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+#about {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+#about::before {
+  content: 'IGNITE';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 20vw;
+  color: rgba(255,255,255,0.015);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.about-heading span { color: var(--accent); }
+
+.about-text {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 36px 0;
+}
+
+/* Founders */
+.founders { display: flex; flex-direction: column; gap: 20px; }
+
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.founder-card:hover { border-color: var(--border-accent); transform: translateX(6px); }
+
+.founder-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background: var(--accent-dim);
+  border: 2px solid var(--border-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.founder-role { font-size: 0.65rem; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
+.founder-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-top: 2px; }
+
+/* About visual column */
+.about-visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 280px 200px;
+  gap: 12px;
+}
+
+.about-img {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.about-img.tall { grid-row: 1 / 3; }
+.about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.about-img:hover img { transform: scale(1.05); }
+.about-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.5), transparent);
+}
+
+/* ========================================
+   ACTIVITIES SECTION
+======================================== */
+#activities {
+  padding: 120px 0;
+  background: var(--bg-secondary);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 16px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 320px 260px;
+  gap: 12px;
+}
+
+.activity-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: default;
+  background: var(--bg-card);
+}
+.activity-card.featured { grid-column: span 2; grid-row: span 1; }
+.activity-card.wide { grid-column: span 2; }
+
+.activity-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.activity-card:hover .activity-img { transform: scale(1.08); }
+
+.activity-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.3) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  transition: background 0.4s;
+}
+.activity-card:hover .activity-overlay {
+  background: linear-gradient(to top, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.5) 60%, rgba(10,10,10,0.1) 100%);
+}
+
+.activity-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #000;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  margin-bottom: 8px;
+  align-self: flex-start;
+  transform: translateY(10px);
+  opacity: 0;
+  transition: opacity 0.3s 0.1s, transform 0.3s 0.1s;
+}
+.activity-card:hover .activity-tag { opacity: 1; transform: translateY(0); }
+
+.activity-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.featured .activity-title { font-size: 2.4rem; }
+
+.activity-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.5;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s;
+  opacity: 0;
+}
+.activity-card:hover .activity-desc { max-height: 60px; opacity: 1; }
+
+/* ========================================
+   SUNDAY MEETUP
+======================================== */
+#meetup {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.meetup-bg-stripe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.meetup-inner {
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 64px;
+  align-items: start;
+}
+
+.meetup-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.meetup-heading span { color: var(--accent); }
+
+.meetup-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; max-width: 480px; }
+
+.schedule-list {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.schedule-item:last-child { border-bottom: none; }
+
+.schedule-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: rgba(198, 255, 53, 0.2);
+  line-height: 1;
+  min-width: 36px;
+}
+.schedule-content { flex: 1; }
+.schedule-time { font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+.schedule-name { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--white); margin-top: 2px; }
+
+/* Event Info Card */
+.meetup-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: sticky;
+  top: 100px;
+}
+
+.meetup-card-header {
+  background: var(--accent);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.meetup-card-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: #000;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.meetup-card-header p { font-size: 0.75rem; color: rgba(0,0,0,0.6); font-weight: 500; letter-spacing: 0.08em; }
+
+.meetup-card-body { padding: 28px; }
+
+.meetup-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.meetup-info-row:last-of-type { border-bottom: none; }
+.meetup-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.meetup-info-icon svg { width: 18px; height: 18px; }
+.meetup-info-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.meetup-info-value { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--white); }
+
+.meetup-card-footer { padding: 0 28px 28px; }
+
+.btn-register {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 6px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.btn-register:hover {
+  background: #d4ff55;
+  box-shadow: 0 8px 32px rgba(198, 255, 53, 0.4);
+  transform: translateY(-2px);
+}
+
+.meetup-note {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ========================================
+   GALLERY
+======================================== */
+#gallery {
+  padding: 120px 0;
+  background: var(--bg-secondary);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 10px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  background: var(--bg-card);
+}
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-hover {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.gallery-hover svg { color: var(--accent); width: 32px; height: 32px; }
+.gallery-item:hover .gallery-hover { opacity: 1; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.lightbox.open { opacity: 1; pointer-events: all; }
+.lightbox-img-wrap {
+  max-width: 90vw;
+  max-height: 85vh;
+  position: relative;
+}
+.lightbox-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+.lightbox-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.lightbox-close:hover { background: rgba(198,255,53,0.2); color: var(--accent); }
+
+/* ========================================
+   WHY JOIN
+======================================== */
+#why {
+  padding: 120px 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 64px;
+}
+
+.why-card {
+  background: var(--bg-primary);
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+.why-card:hover { background: rgba(198, 255, 53, 0.03); }
+.why-card:hover::before { transform: scaleX(1); }
+
+.why-number {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(198, 255, 53, 0.1);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  transition: color 0.3s;
+}
+.why-card:hover .why-number { color: rgba(198, 255, 53, 0.2); }
+
+.why-icon {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--border-accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  transition: background 0.3s;
+}
+.why-card:hover .why-icon { background: var(--accent-dim); }
+.why-icon svg { width: 22px; height: 22px; }
+
+.why-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.why-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+/* ========================================
+   REGISTRATION SECTION
+======================================== */
+#register {
+  padding: 120px 0;
+  background: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+#register::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.register-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.register-left .section-heading { text-align: left; }
+.register-left .section-label { justify-content: flex-start; }
+
+.register-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+.register-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.register-feature svg { color: var(--accent); flex-shrink: 0; }
+
+.register-fee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  padding: 20px 28px;
+  margin-top: 32px;
+}
+.register-fee-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.register-fee-price { font-family: var(--font-display); font-size: 3rem; color: var(--accent); line-height: 1; }
+
+/* Form */
+.register-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  margin-bottom: 28px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-group.full { grid-column: 1 / -1; }
+
+.form-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-size: 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  width: 100%;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(198, 255, 53, 0.1);
+}
+.form-input::placeholder,
+.form-textarea::placeholder { color: rgba(165,165,165,0.5); }
+.form-input.error { border-color: #ff4d4d; }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A5A5A5' stroke-width='2'%3e%3cpath d='M6 9l6 6 6-6'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.form-select option { background: var(--bg-secondary); }
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.form-checkbox-label {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.form-error-msg { font-size: 0.72rem; color: #ff6b6b; margin-top: 4px; }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-submit:hover { background: #d4ff55; box-shadow: 0 8px 32px rgba(198, 255, 53, 0.4); transform: translateY(-2px); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Success state */
+.form-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px;
+  gap: 20px;
+}
+.form-success.show { display: flex; }
+.success-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--accent-dim);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  animation: scaleIn 0.4s ease;
+}
+.form-success h3 { font-family: var(--font-display); font-size: 2rem; color: var(--accent); }
+.form-success p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; max-width: 300px; }
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+#contact {
+  padding: 120px 0;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+.contact-heading span { color: var(--accent); }
+
+.contact-items { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.contact-item-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact-item-icon svg { width: 20px; height: 20px; }
+.contact-item-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+.contact-item-value { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 600; color: var(--white); margin-top: 2px; line-height: 1.4; }
+.contact-item-value a { color: var(--white); transition: color 0.25s; }
+.contact-item-value a:hover { color: var(--accent); }
+
+.contact-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.social-btn:hover { border-color: var(--border-accent); color: var(--accent); background: var(--accent-dim); }
+.social-btn svg { width: 18px; height: 18px; }
+
+/* Map */
+.contact-map {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  height: 320px;
+  background: var(--bg-card);
+  position: relative;
+}
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: invert(0.9) hue-rotate(180deg) grayscale(0.3);
+}
+
+.map-link-overlay {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+}
+.map-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.map-link-btn:hover { background: #d4ff55; transform: scale(1.05); }
+
+/* ========================================
+   FOOTER
+======================================== */
+footer {
+  background: #0a0a0a;
+  border-top: 1px solid var(--border);
+  padding: 80px 0 40px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+.footer-brand { max-width: 300px; }
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.footer-logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: #000;
+}
+.footer-logo-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.footer-heading {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: color 0.25s, padding-left 0.25s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer-links a:hover { color: var(--accent); padding-left: 4px; }
+
+.footer-social { display: flex; gap: 10px; margin-top: 4px; }
+.footer-social-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.footer-social-icon:hover { background: var(--accent-dim); border-color: var(--border-accent); color: var(--accent); }
+.footer-social-icon svg { width: 16px; height: 16px; }
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-copy { font-size: 0.78rem; color: var(--muted); }
+.footer-made { font-size: 0.78rem; color: rgba(165,165,165,0.5); }
+.footer-made span { color: var(--accent); }
+
+/* ========================================
+   BACK TO TOP
+======================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 500;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(198, 255, 53, 0.3);
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.back-to-top:hover { background: #d4ff55; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(198, 255, 53, 0.5); }
+.back-to-top svg { width: 20px; height: 20px; color: #000; }
+
+/* ========================================
+   KEYFRAME ANIMATIONS
+======================================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(198,255,53,0.2); }
+  50% { box-shadow: 0 0 40px rgba(198,255,53,0.5); }
+}
+
+/* ========================================
+   RESPONSIVE – TABLET
+======================================== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-event-card { max-width: 420px; }
+
+  .about-inner { grid-template-columns: 1fr; }
+  .about-visual { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px; }
+
+  .activities-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+  .activity-card.featured { grid-column: span 2; }
+  .activity-card.wide { grid-column: span 2; }
+
+  .meetup-inner { grid-template-columns: 1fr; }
+  .meetup-card { position: static; max-width: 480px; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.wide { grid-column: span 2; }
+
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .register-inner { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; }
+
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ========================================
+   RESPONSIVE – MOBILE
+======================================== */
+@media (max-width: 768px) {
+  .nav-links, .btn-join { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-heading { font-size: 3.2rem; }
+  .hero-event-card { display: none; }
+
+  .activities-grid { grid-template-columns: 1fr; }
+  .activity-card.featured, .activity-card.wide { grid-column: span 1; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.tall { grid-row: span 1; }
+
+  .why-grid { grid-template-columns: 1fr; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .contact-social { flex-wrap: wrap; }
+
+  .back-to-top { bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========================================
+     NAVIGATION
+======================================== -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">IR</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">IGNITE</span>
+        <span class="nav-logo-sub">Run Club</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#gallery">Community</a></li>
+      <li><a href="#meetup">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#register" class="btn-join">
+      Join The Club
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" class="mob-link">HOME</a>
+  <a href="#about" class="mob-link">ABOUT</a>
+  <a href="#activities" class="mob-link">ACTIVITIES</a>
+  <a href="#gallery" class="mob-link">COMMUNITY</a>
+  <a href="#meetup" class="mob-link">EVENTS</a>
+  <a href="#contact" class="mob-link">CONTACT</a>
+  <a href="#register" class="btn-join">JOIN THE CLUB →</a>
+</div>
+
+<!-- ========================================
+     HERO SECTION
+======================================== -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <div class="hero-badges">
+          <span class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            Every Sunday
+          </span>
+          <span class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            6:00 AM
+          </span>
+          <span class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Nehru Stadium, Roorkee
+          </span>
+          <span class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Registration ₹100
+          </span>
+        </div>
+
+        <h1 class="hero-heading">
+          IGNITE<br>YOUR PASSION.<br><span>RUN YOUR</span><br>OWN RACE.
+        </h1>
+
+        <p class="hero-sub">
+          More than a running club. A community that runs together, plays together, grows together, and makes every Sunday unforgettable.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#register" class="btn-primary">
+            Join Ignite
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#activities" class="btn-outline">
+            Explore Activities
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Event Card -->
+      <div class="hero-event-card">
+        <div class="event-card-top">
+          <h3>NEXT SUNDAY.<br>NEW ENERGY.</h3>
+          <div class="event-pulse"></div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-row">
+            <div class="event-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="event-label">Day</div>
+              <div class="event-value">Every Sunday</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <div class="event-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="event-label">Time</div>
+              <div class="event-value">6:00 AM Sharp</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <div class="event-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="event-label">Location</div>
+              <div class="event-value">Nehru Stadium, Roorkee</div>
+            </div>
+          </div>
+          <div class="event-fee">
+            <div>
+              <div class="event-fee-label">Registration Fee</div>
+              <div class="event-fee-amount">₹100</div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6FF35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M12 12h.01"/></svg>
+          </div>
+        </div>
+        <a href="#register" class="event-card-cta">Register Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-wheel"><div class="scroll-dot"></div></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ========================================
+     STATISTICS
+======================================== -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="stat-number" data-target="0" data-label="GROWING">GROWING</div>
+        <div class="stat-label">Running Community</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+        </div>
+        <div class="stat-number">52+</div>
+        <div class="stat-label">Weekly Meetups Per Year</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+        </div>
+        <div class="stat-number">7+</div>
+        <div class="stat-label">Sports Activities</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <div class="stat-number">1</div>
+        <div class="stat-label">United Community</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     ABOUT SECTION
+======================================== -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-left reveal-left">
+        <div class="section-label">About Ignite Run Club</div>
+        <h2 class="about-heading">WE DON'T JUST RUN.<br><span>WE IGNITE.</span></h2>
+        <p class="about-text">
+          IGNITE RUN CLUB is a growing fitness and sports community in Roorkee, bringing people together through running, exercise, outdoor sports, and exciting team activities.
+        </p>
+        <p class="about-text">
+          Every Sunday, we meet at Nehru Stadium at 6:00 AM to start the day with energy, fitness, laughter, and friendship.
+        </p>
+        <p class="about-text">
+          Whether you're passionate about running, love playing sports, or simply want to become more active, IGNITE is a place where everyone belongs and can enjoy the experience.
+        </p>
+
+        <div class="about-divider"></div>
+
+        <div class="founders">
+          <div class="founder-card">
+            <div class="founder-avatar">AD</div>
+            <div>
+              <div class="founder-role">Founder</div>
+              <div class="founder-name">Ayush Daksh</div>
+            </div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-avatar">YR</div>
+            <div>
+              <div class="founder-role">Co-Founder</div>
+              <div class="founder-name">Yash Rohilla</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal-right">
+        <div class="about-img tall">
+          <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=600&q=80&fit=crop" alt="Runners on track" loading="lazy">
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&fit=crop&crop=top" alt="Group fitness" loading="lazy">
+          <div class="about-img-overlay"></div>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&q=80&fit=crop" alt="Sports community" loading="lazy">
+          <div class="about-img-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     ACTIVITIES SECTION
+======================================== -->
+<section id="activities">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" style="justify-content:center">What We Do</div>
+      <h2 class="section-heading">RUN. PLAY. REPEAT.</h2>
+      <p class="section-sub">Seven ways to sweat, laugh, compete, and connect — every single Sunday.</p>
+    </div>
+
+    <div class="activities-grid">
+      <div class="activity-card featured">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=800&q=80&fit=crop" alt="Group Running" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Featured</span>
+          <div class="activity-title">RUNNING</div>
+          <div class="activity-desc">Group running sessions that keep everyone active and energized together on the road.</div>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80&fit=crop" alt="Fitness Workouts" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Active</span>
+          <div class="activity-title">FITNESS & WORKOUTS</div>
+          <div class="activity-desc">Warm-ups, stretching, and fun fitness challenges for all levels.</div>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1540747913346-19212a4cf528?w=500&q=80&fit=crop" alt="Cricket" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Team Sport</span>
+          <div class="activity-title">CRICKET</div>
+          <div class="activity-desc">Competitive cricket matches that bring out everyone's best game.</div>
+        </div>
+      </div>
+
+      <div class="activity-card wide">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=800&q=80&fit=crop" alt="Football" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Team Sport</span>
+          <div class="activity-title">FOOTBALL</div>
+          <div class="activity-desc">High-energy team football matches packed with excitement and camaraderie.</div>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80&fit=crop" alt="Basketball" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Team Sport</span>
+          <div class="activity-title">BASKETBALL</div>
+          <div class="activity-desc">Friendly basketball games and competitions for everyone.</div>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=500&q=80&fit=crop" alt="Rugby" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Team Sport</span>
+          <div class="activity-title">RUGBY</div>
+          <div class="activity-desc">Fun team-based rugby activities to build strength and teamwork.</div>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <img class="activity-img" src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=500&q=80&fit=crop" alt="Fun Challenges" loading="lazy">
+        <div class="activity-overlay">
+          <span class="activity-tag">Group</span>
+          <div class="activity-title">FUN CHALLENGES</div>
+          <div class="activity-desc">Exciting group games, fitness challenges, and outdoor activities.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     SUNDAY MEETUP
+======================================== -->
+<section id="meetup">
+  <div class="meetup-bg-stripe"></div>
+  <div class="container">
+    <div class="meetup-inner">
+      <div class="meetup-left">
+        <div class="section-label reveal">Every Week</div>
+        <h2 class="meetup-heading reveal">YOUR SUNDAY.<br>YOUR COMMUNITY.<br><span>YOUR ENERGY.</span></h2>
+        <p class="meetup-desc reveal">
+          Every Sunday morning, Nehru Stadium transforms into something special — a gathering of people who choose fitness, fun, and friendship over sleeping in. Here's what a typical Sunday looks like.
+        </p>
+
+        <div class="schedule-list">
+          <div class="schedule-item reveal">
+            <div class="schedule-num">01</div>
+            <div class="schedule-content">
+              <div class="schedule-time">6:00 AM</div>
+              <div class="schedule-name">Morning Gathering</div>
+            </div>
+          </div>
+          <div class="schedule-item reveal">
+            <div class="schedule-num">02</div>
+            <div class="schedule-content">
+              <div class="schedule-time">6:10 AM</div>
+              <div class="schedule-name">Warm-up & Stretching</div>
+            </div>
+          </div>
+          <div class="schedule-item reveal">
+            <div class="schedule-num">03</div>
+            <div class="schedule-content">
+              <div class="schedule-time">6:25 AM</div>
+              <div class="schedule-name">Group Running</div>
+            </div>
+          </div>
+          <div class="schedule-item reveal">
+            <div class="schedule-num">04</div>
+            <div class="schedule-content">
+              <div class="schedule-time">7:00 AM</div>
+              <div class="schedule-name">Fun Fitness Activities</div>
+            </div>
+          </div>
+          <div class="schedule-item reveal">
+            <div class="schedule-num">05</div>
+            <div class="schedule-content">
+              <div class="schedule-time">7:30 AM</div>
+              <div class="schedule-name">Sports & Team Games</div>
+            </div>
+          </div>
+          <div class="schedule-item reveal">
+            <div class="schedule-num">06</div>
+            <div class="schedule-content">
+              <div class="schedule-time">8:30 AM</div>
+              <div class="schedule-name">Group Photos & Community Time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meetup Info Card -->
+      <div class="meetup-card reveal-right">
+        <div class="meetup-card-header">
+          <h3>IGNITE SUNDAY MEETUP</h3>
+          <p>Activities may vary — always full energy</p>
+        </div>
+        <div class="meetup-card-body">
+          <div class="meetup-info-row">
+            <div class="meetup-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="meetup-info-label">Day</div>
+              <div class="meetup-info-value">Every Sunday</div>
+            </div>
+          </div>
+          <div class="meetup-info-row">
+            <div class="meetup-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="meetup-info-label">Time</div>
+              <div class="meetup-info-value">6:00 AM</div>
+            </div>
+          </div>
+          <div class="meetup-info-row">
+            <div class="meetup-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="meetup-info-label">Venue</div>
+              <div class="meetup-info-value">Nehru Stadium, Roorkee</div>
+            </div>
+          </div>
+          <div class="meetup-info-row">
+            <div class="meetup-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div>
+              <div class="meetup-info-label">Registration Fee</div>
+              <div class="meetup-info-value" style="color:var(--accent);font-size:1.4rem;font-family:var(--font-display)">₹100</div>
+            </div>
+          </div>
+        </div>
+        <div class="meetup-card-footer">
+          <button class="btn-register" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">
+            Register Now →
+          </button>
+          <p class="meetup-note">Activities and timings may vary each Sunday. Show up and experience the energy!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     GALLERY
+======================================== -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" style="justify-content:center">Our Moments</div>
+      <h2 class="section-heading">THE IGNITE MOMENTS.</h2>
+      <p class="section-sub">Every Sunday writes a new chapter. Here are some of our favourite frames.</p>
+    </div>
+
+    <div class="gallery-grid" style="margin-top:48px">
+      <div class="gallery-item tall" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&q=80&fit=crop" alt="Running together" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=400&q=80&fit=crop" alt="Sports fun" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=400&q=80&fit=crop" alt="Football" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item wide" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&fit=crop" alt="Group fitness" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400&q=80&fit=crop" alt="Basketball" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1540747913346-19212a4cf528?w=400&q=80&fit=crop" alt="Cricket" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=400&q=80&fit=crop" alt="Running" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=400&q=80&fit=crop" alt="Community time" loading="lazy">
+        <div class="gallery-hover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
+<!-- ========================================
+     WHY JOIN
+======================================== -->
+<section id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" style="justify-content:center">Why Ignite?</div>
+      <h2 class="section-heading">MORE THAN FITNESS.<br>IT'S A FEELING.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-number">01</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="why-title">FITNESS WITH FUN</div>
+        <div class="why-desc">We believe exercise should feel like play. Our sessions mix running, games, and laughter so you actually look forward to Monday mornings because of Sunday.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-number">02</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="why-title">REAL CONNECTIONS</div>
+        <div class="why-desc">The best friendships are built in motion. At IGNITE, you meet people who share your energy, your hustle, and your love for a good Sunday morning.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-number">03</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="why-title">TEAM SPIRIT</div>
+        <div class="why-desc">Cricket, football, rugby, basketball — we play together and we win together. Discover what it means to compete as a team and celebrate as a family.</div>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-number">04</div>
+        <div class="why-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="why-title">EVERY SUNDAY ENERGY</div>
+        <div class="why-desc">Start your week with momentum. 6:00 AM at Nehru Stadium is not just a meetup — it's a ritual. A reminder that you show up for yourself and for your community.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     REGISTRATION SECTION
+======================================== -->
+<section id="register">
+  <div class="container">
+    <div class="register-inner">
+      <div class="register-left">
+        <div class="section-label reveal">Join Today</div>
+        <h2 class="section-heading reveal" style="text-align:left">READY TO<br>IGNITE?</h2>
+
+        <p class="about-text reveal" style="margin-top:20px">
+          Your next Sunday could be the beginning of something amazing. Join the community, meet new people, play sports, and make fitness fun.
+        </p>
+
+        <div class="register-features reveal">
+          <div class="register-feature">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Group running every Sunday morning
+          </div>
+          <div class="register-feature">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Multiple sports: cricket, football, rugby, basketball
+          </div>
+          <div class="register-feature">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Warm-ups, fitness challenges, and team games
+          </div>
+          <div class="register-feature">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            A welcoming community for all fitness levels
+          </div>
+        </div>
+
+        <div class="register-fee-badge reveal">
+          <div>
+            <div class="register-fee-label">Registration Fee</div>
+            <div class="register-fee-price">₹100</div>
+          </div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C6FF35" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M12 12h.01"/></svg>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="register-form reveal-right" id="registerForm">
+        <div class="form-title">YOUR INFORMATION</div>
+
+        <!-- Success Message -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h3>YOU'RE IN!</h3>
+          <p>Welcome to IGNITE RUN CLUB! We'll see you this Sunday at 6:00 AM at Nehru Stadium, Roorkee. Get ready to ignite! 🔥</p>
+          <button class="btn-primary" onclick="resetForm()" style="margin-top:8px">Register Another</button>
+        </div>
+
+        <form id="joinForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name *</label>
+              <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+              <div class="form-error-msg" id="nameError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="age">Age *</label>
+              <input class="form-input" type="number" id="age" name="age" placeholder="Your age" min="10" max="80" required>
+              <div class="form-error-msg" id="ageError"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mobile">Mobile Number *</label>
+            <input class="form-input" type="tel" id="mobile" name="mobile" placeholder="+91 XXXXX XXXXX" required>
+            <div class="form-error-msg" id="mobileError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span style="color:var(--muted);font-weight:400">(Optional)</span></label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="activities">Preferred Activities *</label>
+            <select class="form-select" id="activities" name="activities" required>
+              <option value="" disabled selected>Choose your favourite activity</option>
+              <option value="running">Running</option>
+              <option value="cricket">Cricket</option>
+              <option value="football">Football</option>
+              <option value="basketball">Basketball</option>
+              <option value="rugby">Rugby</option>
+              <option value="fitness">Fitness & Workouts</option>
+              <option value="all">All Activities</option>
+            </select>
+            <div class="form-error-msg" id="activitiesError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Short Message <span style="color:var(--muted);font-weight:400">(Optional)</span></label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Tell us a little about yourself or any questions you have..."></textarea>
+          </div>
+
+          <div class="form-checkbox">
+            <input type="checkbox" id="terms" name="terms" required>
+            <label class="form-checkbox-label" for="terms">
+              I agree to participate in IGNITE RUN CLUB activities at my own responsibility and understand that the club may update its schedule and activities regularly. *
+            </label>
+          </div>
+          <div class="form-error-msg" id="termsError" style="margin-top:-12px; margin-bottom:12px"></div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            Join Ignite Now
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     CONTACT SECTION
+======================================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left reveal-left">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="contact-heading">LET'S CONNECT.<br><span>LET'S IGNITE.</span></h2>
+        <p style="color:var(--muted);font-size:0.95rem;line-height:1.7">Have questions? Want to know more before you join? Reach out to us — we'd love to hear from you.</p>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Nehru Stadium, Roorkee<br>Uttarakhand, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Weekly Meetup</div>
+              <div class="contact-item-value">Every Sunday · 6:00 AM</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Leadership</div>
+              <div class="contact-item-value">Ayush Daksh – Founder<br>Yash Rohilla – Co-Founder</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">
+                <a href="mailto:igniterunclub@gmail.com">igniterunclub@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-social">
+          <button class="social-btn" onclick="alert('Instagram: Configure your handle in the code.')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            Instagram
+          </button>
+          <button class="social-btn" onclick="alert('WhatsApp: Configure your number in the code.')">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-right reveal-right">
+        <div class="contact-map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.986516640491!2d77.88742821511892!3d29.868699981966095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390eb37e1a000001%3A0x2a3fa5c86c90d7e0!2sNehru%20Stadium%2C%20Roorkee!5e0!3m2!1sen!2sin!4v1699999999999!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Nehru Stadium, Roorkee">
+          </iframe>
+          <div class="map-link-overlay">
+            <a href="https://maps.google.com/?q=Nehru+Stadium+Roorkee" target="_blank" rel="noopener" class="map-link-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Open in Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================
+     FOOTER
+======================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">IR</div>
+          <div>
+            <div class="footer-logo-name">IGNITE RUN CLUB</div>
+          </div>
+        </div>
+        <p class="footer-tagline">IGNITING FITNESS. BUILDING FRIENDSHIPS. CREATING MEMORIES.<br><br>Every Sunday, 6:00 AM — Nehru Stadium, Roorkee, Uttarakhand.</p>
+        <div class="footer-social">
+          <div class="footer-social-icon" title="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+          <div class="footer-social-icon" title="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Navigate</div>
+        <div class="footer-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#activities">Activities</a>
+          <a href="#gallery">Community</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Join Us</div>
+        <div class="footer-links">
+          <a href="#meetup">Sunday Meetup</a>
+          <a href="#register">Registration</a>
+          <a href="#why">Why Ignite?</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Info</div>
+        <div class="footer-links">
+          <a href="#meetup">Every Sunday</a>
+          <a href="#meetup">6:00 AM</a>
+          <a href="https://maps.google.com/?q=Nehru+Stadium+Roorkee" target="_blank" rel="noopener">Nehru Stadium</a>
+          <a href="#register">₹100 to Join</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 IGNITE RUN CLUB. All Rights Reserved. Roorkee, Uttarakhand, India.</p>
+      <p class="footer-made">Built with <span>♥</span> for Roorkee's running community.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<!-- ========================================
+     JAVASCRIPT
+======================================== -->
+<script>
+// ---- Navbar scroll ----
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  navbar.classList.toggle('scrolled', scrollY > 60);
+  backToTop.classList.toggle('visible', scrollY > 400);
+});
+
+// ---- Hero BG parallax ----
+const heroBg = document.getElementById('heroBg');
+setTimeout(() => heroBg.classList.add('loaded'), 100);
+
+window.addEventListener('scroll', () => {
+  const offset = window.scrollY * 0.3;
+  heroBg.style.transform = `translateY(${offset}px)`;
+}, { passive: true });
+
+// ---- Mobile menu ----
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobLinks = document.querySelectorAll('.mob-link, .mobile-menu .btn-join');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+mobLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ---- Scroll reveal ----
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      const delay = entry.target.dataset.delay || 0;
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+reveals.forEach((el, i) => {
+  if (el.closest('.schedule-list')) {
+    el.dataset.delay = (Array.from(el.parentElement.children).indexOf(el)) * 80;
+  }
+  revealObserver.observe(el);
+});
+
+// ---- Lightbox ----
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  lbImg.src = img.src.replace(/w=\d+/, 'w=1200');
+  lbImg.alt = img.alt;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ---- Form validation & submission ----
+const joinForm = document.getElementById('joinForm');
+const formSuccess = document.getElementById('formSuccess');
+
+function validateForm() {
+  let valid = true;
+
+  const name = document.getElementById('fullName');
+  const nameErr = document.getElementById('nameError');
+  if (!name.value.trim() || name.value.trim().length < 2) {
+    nameErr.textContent = 'Please enter your full name.';
+    name.classList.add('error');
+    valid = false;
+  } else {
+    nameErr.textContent = '';
+    name.classList.remove('error');
+  }
+
+  const age = document.getElementById('age');
+  const ageErr = document.getElementById('ageError');
+  const ageVal = parseInt(age.value);
+  if (!age.value || isNaN(ageVal) || ageVal < 10 || ageVal > 80) {
+    ageErr.textContent = 'Please enter a valid age (10–80).';
+    age.classList.add('error');
+    valid = false;
+  } else {
+    ageErr.textContent = '';
+    age.classList.remove('error');
+  }
+
+  const mobile = document.getElementById('mobile');
+  const mobileErr = document.getElementById('mobileError');
+  const mobileClean = mobile.value.replace(/[\s\-\+]/g, '');
+  if (!mobile.value.trim() || mobileClean.length < 10) {
+    mobileErr.textContent = 'Please enter a valid mobile number.';
+    mobile.classList.add('error');
+    valid = false;
+  } else {
+    mobileErr.textContent = '';
+    mobile.classList.remove('error');
+  }
+
+  const activities = document.getElementById('activities');
+  const activitiesErr = document.getElementById('activitiesError');
+  if (!activities.value) {
+    activitiesErr.textContent = 'Please select a preferred activity.';
+    activities.classList.add('error');
+    valid = false;
+  } else {
+    activitiesErr.textContent = '';
+    activities.classList.remove('error');
+  }
+
+  const terms = document.getElementById('terms');
+  const termsErr = document.getElementById('termsError');
+  if (!terms.checked) {
+    termsErr.textContent = 'Please agree to the participation terms.';
+    valid = false;
+  } else {
+    termsErr.textContent = '';
+  }
+
+  return valid;
+}
+
+joinForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!validateForm()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  // Simulate async (ready for backend integration)
+  setTimeout(() => {
+    joinForm.style.display = 'none';
+    formSuccess.classList.add('show');
+    document.querySelector('.form-title').style.display = 'none';
+  }, 800);
+});
+
+function resetForm() {
+  joinForm.reset();
+  joinForm.style.display = '';
+  formSuccess.classList.remove('show');
+  document.querySelector('.form-title').style.display = '';
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = 'Join Ignite Now <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+}
+
+// ---- Smooth nav active state ----
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + id ? '#fff' : '';
+      });
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(s => sectionObserver.observe(s));
+
+// ---- Gallery image heights (uniform rows) ----
+function setGalleryHeights() {
+  const grid = document.querySelector('.gallery-grid');
+  if (!grid) return;
+  const isMobile = window.innerWidth < 768;
+  const baseH = isMobile ? 180 : 240;
+  grid.style.gridAutoRows = baseH + 'px';
+}
+setGalleryHeights();
+window.addEventListener('resize', setGalleryHeights);
+</script>
+</body>
+</html>
+
+</body></html>
